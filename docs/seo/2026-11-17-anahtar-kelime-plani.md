@@ -10,6 +10,18 @@ Bu plan 6 Kasım tarihli SEO raporunun ([Claude Doc](https://claude.ai/artifact/
 
 Kapsam dışı: araç satın alma ya da boş araç kiralama aramaları ("food truck for sale", "empty food truck hire"), burger van aramaları (menüde burger yok) ve hizmet bölgesi dışındaki şehirler.
 
+### Öncelik sırası (18 Kasım güncellemesi)
+
+Hedef netleşti: marka aramaları dert değil, amaç reklamsız, doğal aramadan teklif talebi almak. Buna göre sıra şöyle:
+
+1. **Google Business Profile.** "near me" ve "london" içeren kiralama aramalarında Google, normal sonuçların üstünde harita listesini gösterir. Bu listeye siteyle değil profille girilir. Profil şu an "Cheesesteak restaurant" olarak kayıtlı ve kiralama aramalarında çıkmıyor. Ek kategoriler (Mobile caterer, Caterer), hizmet listesi, kiralama müşterilerinden yorum.
+2. **Paket A.** Sahibinden bilgi gerektirmeyen site içi düzeltmeler: başlıklar, "food van" ifadesi, sayfalar arası linkler.
+3. **Pazar yeri ve dizin profilleri, site linkleri.** Kiralama aramalarının ilk sayfasını bu siteler tutuyor. Hem doğrudan talep getirir hem siteye otorite kazandırır.
+4. **Paket C ve D.** Kazanılabilir aramalar: fiyat soruları ve düğün akşam yemeği. C için fiyat bilgisi gerekir.
+5. **Paket E**, gerçek bölge kanıtı geldikçe.
+6. **Paket B ertelendi.** 18 Kasım'da ana sayfa "philly cheesesteak catering london" aramasında 1. sıraya çıktı. Aynı aramaya ayrı bir sayfa açmak ana sayfayla yarışabilir. Search Console'da birkaç hafta izlenir, sonra karar verilir.
+7. **Paket F**, herhangi bir sunucu işiyle birlikte.
+
 ## 2. İnsanlar bu hizmeti nasıl arıyor
 
 Kaynak: Google'ın Birleşik Krallık arama önerileri. 180 başlangıç ifadesinden 1.326 öneri toplandı, yabancı şehirler ve satın alma aramaları ayıklanınca 900 kaldı. Ham liste: `docs/seo/data/google-suggestions-uk-2026-11-17.txt`.
@@ -70,6 +82,17 @@ Site 16 Kasım'a kadar 31 Ekim sürümünü yayınlıyordu. Aşağıdaki sırala
 | corporate food truck catering london | İlk sayfada yok |
 | christmas party food truck hire london | İlk sayfada yok |
 | philly philly london (marka) | Site üst sıralarda yok |
+
+18 Kasım tekrar kontrolü (bir gün önce ana sayfa için indexleme istendi):
+
+| Arama | Durum |
+|---|---|
+| philly cheesesteak catering london | **1. sıra**, ana sayfa |
+| philly cheesesteak london | Görünen sonuçlarda yok |
+| philly philly london, philly philly food truck | Site yok, Business Profile kartı çıkıyor |
+| food van hire london, food truck hire london, wedding food van hire, food truck hire for parties london, street food catering london, food van hire essex, corporate food truck catering london, food truck hire cost london | Yok |
+
+Kontrol İngiltere dışından yapılıyor ve Google sayfa başına 2–8 sonuç gösteriyor. Sıralar günden güne oynar, yön olarak okunmalı.
 
 Sayfa içi SEO temiz: 17 sayfanın hepsinde özgün başlık, açıklama, tek H1, canonical ve yapısal veri var.
 
@@ -142,7 +165,9 @@ Metin değişiklikleri:
 
 ### Paket B: `/philly-cheesesteak-catering/` sayfası
 
-En hızlı kazanım. Bu aramada Instagram hesabımız 1. sırada, en yakın rakip (Griddle Guys) tek sayfalık zayıf bir site, bizim sitemiz ise yok. Sayfaya loaded fries bölümü de eklenir: "loaded fries van hire" aramasında ilk sayfa genel pazar yeri sayfalarıyla dolu. Taslağı 6 Kasım raporunda hazır.
+**18 Kasım: ertelendi.** Ana sayfa bu aramada 1. sıraya çıktı, ayrı sayfa onunla yarışabilir. Search Console'da birkaç hafta izlenir. Ana sayfa yerini korursa bu sayfa "philly cheesesteak food truck hire" ve "loaded fries van hire" aramalarına göre yeniden tasarlanır.
+
+İlk değerlendirme (17 Kasım): En hızlı kazanım. Bu aramada Instagram hesabımız 1. sırada, en yakın rakip (Griddle Guys) tek sayfalık zayıf bir site, bizim sitemiz ise yok. Sayfaya loaded fries bölümü de eklenir: "loaded fries van hire" aramasında ilk sayfa genel pazar yeri sayfalarıyla dolu. Taslağı 6 Kasım raporunda hazır.
 
 ### Paket C: maliyet rehberini güçlendirmek
 
@@ -181,7 +206,9 @@ Kıyaslanan aramalarda üst sıraları pazar yerleri tutuyor. Sayfa düzenlemele
 - Etkinlik türü aramaları (parti, düğün, kurumsal + london): 3–6 ay, site dışı işlerle birlikte.
 - Genel aramalar (food truck hire london, food van hire london): 6–12 ay. Bu süre tahmindir, garanti değildir.
 
-Kiralama aramaları Ocak–Temmuz arasında yükseliyor, Kasım ve Aralık en sakin aylar. Paket A, B ve D'nin Ocak'tan önce yayında olması bu yüzden önemli.
+Kiralama aramaları Ocak–Temmuz arasında yükseliyor, Kasım ve Aralık en sakin aylar. Business Profile, Paket A ve Paket D'nin Ocak'tan önce yayında olması bu yüzden önemli.
+
+Hacim de küçük: Keyword Planner'a göre düğün aramaları İngiltere genelinde ayda 100–1.000 arası. Doğal aramadan gelen talep, sezonda ayda birkaç teklif düzeyinde başlar. Bu bir tahmindir. Asıl ölçü, formdaki "How did you hear about us?" cevaplarında "Google" seçeneğinin ne sıklıkla işaretlendiği olacak.
 
 ## 9. Sahibinden beklenen bilgiler
 
