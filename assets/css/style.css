@@ -473,7 +473,9 @@ p {
   margin: 14px auto 0;
 }
 
-.page-head a {
+/* Text links only: on buttons this yellow beat the button colours and left the
+   hero call to action yellow-on-orange on every interior page. */
+.page-head a:not(.btn) {
   color: var(--brand-secondary);
   font-weight: 600;
 }
@@ -1692,6 +1694,63 @@ th {
   transform: scale(1.08);
 }
 
+/* Mobile quick-contact bar ------------------------------------------------ */
+/* On phones the header holds only the logo and the menu button, and the hero's
+   quote button sits low on the first screen. This keeps Call and Get a quote
+   one tap away on every page. Dark text on orange passes WCAG AA contrast. */
+
+.mobile-cta {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .mobile-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 20px rgba(0, 40, 48, 0.08);
+  }
+
+  .mobile-cta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .mobile-cta-call {
+    background: var(--brand-primary);
+    color: #fff;
+  }
+
+  .mobile-cta-quote {
+    background: var(--brand-accent);
+    color: var(--ink);
+  }
+
+  /* Keep page content and the WhatsApp button clear of it (the cookie banner's
+     offset is set in the responsive block below, after its base rule). */
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+
+  .whatsapp-float {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
 /* Cookie banner ----------------------------------------------------------- */
 
 .cookie-banner {
@@ -1842,6 +1901,11 @@ th {
 
   .primary-nav .nav-cta a {
     text-align: center;
+  }
+
+  /* Sit above the mobile quick-contact bar. */
+  .cookie-banner {
+    bottom: calc(80px + env(safe-area-inset-bottom));
   }
 }
 
