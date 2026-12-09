@@ -1,8 +1,22 @@
 # Philly Philly: anahtar kelime ve sayfa planı
 
-17 Kasım 2026. Durum: **onay bekliyor**. Bu dosya `seo/keyword-plan` dalında durur. Onaylanan her paket bu dalda yapılır, beğenilirse `main`'e alınır ve canlıya çıkar.
+17 Kasım 2026. Durum (9 Aralık): **A, D ve F yapıldı, yayın onayı bekliyor**; C kısmen, B ertelendi, E sahibinden bilgi bekliyor. Bu dosya `seo/keyword-plan` dalında durur. Onaylanan her paket bu dalda yapılır, beğenilirse `main`'e alınır ve canlıya çıkar.
 
 Bu plan 6 Kasım tarihli SEO raporunun ([Claude Doc](https://claude.ai/artifact/LhpsQUViwxV2UNfrSNPopu)) devamıdır. O raporda anahtar kelime tablosu ve 15 sayfa taslağı zaten var. Burada üç şey yeni: 16–17 Kasım'da toplanan arama verisi, sitenin artık güncel sürümde yayında olması ve işin onaylanabilir paketlere bölünmesi.
+
+## 0. 9 Aralık durumu
+
+Search Console (Birleşik Krallık, 15 Kasım – 7 Aralık): 52 tıklama, 2,53 bin gösterim, %2,1 tıklama oranı, ortalama sıra 10,5. 1 Aralık dökümünde kiralama aramalarının çoğu 2. sayfa ve gerisindeydi: en büyük grup "wedding catering truck/van" + Middlesex/London (155 gösterim, sıra 16–37), ardından maliyet soruları (sıra 9–31), "christmas food truck" (sıra 4–11) ve doğum günü aramaları (sıra 1–8).
+
+Bu dalda yapılanlar (her biri ayrı commit):
+
+- **Paket A:** başlıklar, açıklamalar, H1'ler, "food van" ve "catering van" ifadeleri, sayfalar arası linkler. Düğün sayfasına Middlesex ve aramalarda çıkan Londra semtleri eklendi. Maliyet rehberine düğün, 100 kişi, 2 saat, food van ve kiralama soruları eklendi.
+- **Paket C (kısmen):** maliyet rehberi soruları pazar aralığıyla (£8–25) cevaplıyor. Sahibinin fiyatları kullanıcının isteğiyle siteye eklenmedi; eklenince "from £X" satırları açılır.
+- **Paket D:** `/evening-wedding-food/` rehberi yayına hazır, her sayfanın altbilgisinden linkli.
+- **Paket F:** nginx sıkıştırma (gzip), HTTP/2, sunucu sürümünü gizleme, markalı 404 sayfası. Sitemap tarihleri artık her sayfanın son commit tarihi. Sunucuda `server-setup.sh` bir kez daha çalıştırılmalı.
+- **Dönüşüm:** telefonda sabit "Call us / Get a quote" çubuğu. İç sayfaların üst bölümündeki butonlar sarı yazılıydı (turuncu üstünde okunmuyordu), düzeltildi.
+
+Bekleyenler: Paket B (Search Console izleniyor), Paket E (çalışılan mekan ve kasaba adları), sahibinin fiyatları (C), site dışı işler (Business Profile kategorileri, kiralama müşterilerinden yorum, pazar yeri profilleri ve linkler).
 
 ## 1. Hedef
 
