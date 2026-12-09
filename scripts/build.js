@@ -18,6 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
@@ -181,13 +182,28 @@ function build() {
   }
 
   // sitemap.xml -----------------------------------------------------------
+  // lastmod is the day the page's own source file last changed in git, so
+  // Google can trust it (a build date on every URL teaches Google to ignore
+  // it). A file not committed yet, or a build outside git, gets today.
   const today = new Date().toISOString().split('T')[0];
+  const lastChanged = (file) => {
+    try {
+      const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : today;
+    } catch {
+      return today;
+    }
+  };
   const urls = pages
     .filter((p) => !p.meta.noindex)
     .map(
       (p) =>
         `  <url>\n    <loc>${site.url}${p.meta.url}</loc>\n` +
-        `    <lastmod>${today}</lastmod>\n` +
+        `    <lastmod>${lastChanged(p.file)}</lastmod>\n` +
         `    <priority>${p.meta.priority || '0.7'}</priority>\n  </url>`
     )
     .join('\n');

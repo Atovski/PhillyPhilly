@@ -94,5 +94,22 @@ else
 fi
 certbot --nginx --non-interactive --agree-tos -m "$EMAIL" --redirect --expand "${domains[@]}"
 
+echo "==> HTTP/2"
+# certbot writes the 443 listeners without http2. Turning it on lets a page's
+# ~20 files load over one connection. nginx 1.18 takes it on the listen line.
+SITE=/etc/nginx/sites-available/phillyphilly
+if grep -qE 'listen (\[::\]:)?443 ssl' "$SITE" && ! grep -q 'http2' "$SITE"; then
+  cp "$SITE" "/root/phillyphilly-pre-http2-$STAMP"
+  sed -i -E 's/listen (\[::\]:)?443 ssl/listen \1443 ssl http2/' "$SITE"
+  if nginx -t; then
+    systemctl reload nginx
+    echo "    http2 on"
+  else
+    cp "/root/phillyphilly-pre-http2-$STAMP" "$SITE"
+    nginx -t && systemctl reload nginx
+    echo "!! nginx rejected http2; previous config restored, site unchanged"
+  fi
+fi
+
 echo
 echo "Done. https://$DOMAIN is live; pushes to main appear within ~3 minutes."
